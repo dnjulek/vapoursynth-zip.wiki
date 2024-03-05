@@ -6,14 +6,14 @@ Differences from [remap](https://github.com/Irrational-Encoding-Wizardry/Vapours
 
 ### Usage
 ```python
-vszip.RFS(vnode clip_a, vnode clip_b, int[] frames [, bool mismatch=False])
+vszip.RFS(vnode clipa, vnode clipb, int[] frames [, bool mismatch=False])
 ```
 ### Parameters:
 
-- clip_a\
+- clipa\
     Original clip.
     
-- clip_b\
+- clipb\
     Replacement clip.
     
 - frames\
