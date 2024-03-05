@@ -2,16 +2,14 @@ Vapoursynth [PlaneStats](https://www.vapoursynth.com/doc/functions/video/planest
 
 ### Usage
 ```python
-vszip.PlaneAverage(vnode clip, int[] value_exclude [, int plane=0, string prop='psmAvg'])
+vszip.PlaneAverage(vnode clipa, int[] exclude [, vnode clipb, int[] planes=[0]])
 ```
 ### Parameters:
 
 - clip\
     A clip to process.\
     Gets frame prop named ``psmAvg``.
-- value_exclude\
+- exclude\
     List of pixel values that will be ignored during averaging.
-- plane\
-    Plane to be used.
-- prop\
-    Name of the property to be used.
+- planes\
+    Planes to be used.
