@@ -1,4 +1,4 @@
-BoxBlur filter for vapoursynth written in zig.
+A faster version of [std.BoxBlur](https://www.vapoursynth.com/doc/functions/video/boxblur.html).
 
 ## Usage
 ```python
