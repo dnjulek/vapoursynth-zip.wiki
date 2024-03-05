@@ -7,7 +7,7 @@ Welcome to the vapoursynth-zip wiki!
 - [PlaneMinMax](PlaneMinMax): Vapoursynth [PlaneStats](https://www.vapoursynth.com/doc/functions/video/planestats.html) with threshold.
 - [RFS](RFS): Replace frames plugin.
 
-## BENCHMARK
+# BENCHMARK
 
 ```py
 src = core.std.BlankClip(None, 1920, 1080, vs.YUV420P16, 5000)
