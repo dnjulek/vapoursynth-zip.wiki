@@ -2,11 +2,11 @@ Vapoursynth [PlaneStats](https://www.vapoursynth.com/doc/functions/video/planest
 
 ### Usage
 ```python
-psm.PlaneMinMax(vnode clip [, float minthr=0, float maxthr=0, int plane=0])
+psm.PlaneMinMax(vnode clip [, float minthr=0, float maxthr=0, vnode clipb, int[] planes=[0]])
 ```
 ### Parameters:
 
-- clip\
+- clipa\
     A clip to process.\
     Gets frame props named ``psmMin`` and ``psmMax``.
 - minthr\
@@ -15,5 +15,8 @@ psm.PlaneMinMax(vnode clip [, float minthr=0, float maxthr=0, int plane=0])
 - maxthr\
     Amount of the largest pixels dropped before pick the PlaneStatsMax.\
     Should be a float between 0.0 and 1.0
-- plane\
-    Plane to be used.
+- clipb\
+    A clip to compare.\
+    Gets frame prop named ``psmDiff``.
+- planes\
+    Planes to be used.
