@@ -6,7 +6,7 @@ Differences from [remap](https://github.com/Irrational-Encoding-Wizardry/Vapours
 
 ### Usage
 ```python
-core.julek.RFS(vnode clip_a, vnode clip_b, int[] frames [, bool mismatch=False])
+vszip.RFS(vnode clip_a, vnode clip_b, int[] frames [, bool mismatch=False])
 ```
 ### Parameters:
 
