@@ -2,7 +2,7 @@ Vapoursynth [PlaneStats](https://www.vapoursynth.com/doc/functions/video/planest
 
 ### Usage
 ```python
-psm.PlaneMinMax(vnode clip [, float minthr=0, float maxthr=0, vnode clipb, int[] planes=[0]])
+vszip.PlaneMinMax(vnode clip [, float minthr=0, float maxthr=0, vnode clipb, int[] planes=[0]])
 ```
 ### Parameters:
 
