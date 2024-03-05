@@ -2,7 +2,7 @@ Vapoursynth [PlaneStats](https://www.vapoursynth.com/doc/functions/video/planest
 
 ### Usage
 ```python
-psm.PlaneAverage(vnode clip, int[] value_exclude [, int plane=0, string prop='psmAvg'])
+vszip.PlaneAverage(vnode clip, int[] value_exclude [, int plane=0, string prop='psmAvg'])
 ```
 ### Parameters:
 
