@@ -2,7 +2,7 @@ Vapoursynth [PlaneStats](https://www.vapoursynth.com/doc/functions/video/planest
 
 ### Usage
 ```python
-vszip.PlaneAverage(vnode clipa, int[] exclude [, vnode clipb, int[] planes=[0]])
+vszip.PlaneAverage(vnode clipa, int[] exclude [, vnode clipb, int[] planes=[0], string prop="psm"])
 ```
 ### Parameters:
 
@@ -16,3 +16,5 @@ vszip.PlaneAverage(vnode clipa, int[] exclude [, vnode clipb, int[] planes=[0]])
     Gets frame prop named ``psmDiff``.
 - planes\
     Planes to be used.
+- prop\
+    Name of the property to be used.
