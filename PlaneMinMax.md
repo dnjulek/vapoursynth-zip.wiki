@@ -2,7 +2,7 @@ Vapoursynth [PlaneStats](https://www.vapoursynth.com/doc/functions/video/planest
 
 ### Usage
 ```python
-vszip.PlaneMinMax(vnode clip [, float minthr=0, float maxthr=0, vnode clipb, int[] planes=[0]])
+vszip.PlaneMinMax(vnode clip [, float minthr=0, float maxthr=0, vnode clipb, int[] planes=[0], string prop="psm"])
 ```
 ### Parameters:
 
@@ -20,3 +20,5 @@ vszip.PlaneMinMax(vnode clip [, float minthr=0, float maxthr=0, vnode clipb, int
     Gets frame prop named ``psmDiff``.
 - planes\
     Planes to be used.
+- prop\
+    Name of the property to be used.
