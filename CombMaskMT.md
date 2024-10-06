@@ -1,5 +1,3 @@
-## CombMaskMT
-
 This filter produces a mask showing areas that are combed. MTCombMask uses 3-point sampling to determine combing in a pixel.
 The thresholds work as following: after calculating the combing value, if one is below thY1, the pixel is set to 0, if above thY2, it is set to 255, and if in between, it is set to the combing value divided by 256.
 
