@@ -1,5 +1,3 @@
-## Checkmate
-
 Spatial and temporal dot crawl reducer. Checkmate is most effective in static or low motion scenes.
 
 Ported from [AviSynth plugin](https://github.com/tp7/checkmate)
