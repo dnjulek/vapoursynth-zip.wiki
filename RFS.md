@@ -6,7 +6,7 @@ Differences from [remap](https://github.com/Irrational-Encoding-Wizardry/Vapours
 
 ### Usage
 ```python
-vszip.RFS(vnode clipa, vnode clipb, int[] frames [, bool mismatch=False])
+vszip.RFS(vnode clipa, vnode clipb, int[] frames [, bool mismatch=False, int[] planes])
 ```
 ### Parameters:
 
@@ -21,3 +21,7 @@ vszip.RFS(vnode clipa, vnode clipb, int[] frames [, bool mismatch=False])
 
 - mismatch\
     Allows variable format.
+
+- planes\
+    Specifies which planes will be processed.\
+    Unprocessed planes will be copied from "clipa".
