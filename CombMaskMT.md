@@ -3,6 +3,9 @@ The thresholds work as following: after calculating the combing value, if one is
 
 Ported from [AviSynth plugin](http://avisynth.nl/index.php/MTCombMask)
 
+> [!TIP]
+> Use ``(thY1=0, thY2=255)`` to disable binarize.
+
 ### Usage
 ```python
 vszip.CombMaskMT(vnode clip[, int thY1=30, int thY2=30])
