@@ -11,6 +11,7 @@ Welcome to the vapoursynth-zip wiki!
 - [ImageRead](ImageRead): Load image using [Zig Image library](https://github.com/zigimg/zigimg).
 - [Limiter](Limiter): A faster version of [core.std.Limiter](https://www.vapoursynth.com/doc/functions/video/limiter.html).
 - [Metrics](Metrics): Image metrics like [SSIMULACRA2](https://github.com/cloudinary/ssimulacra2) and [XPSNR](https://github.com/fraunhoferhhi/xpsnr).
+- [PackRGB](PackRGB): Planar to interleaved RGB filter.
 - [PlaneAverage](PlaneAverage): Vapoursynth [PlaneStats](https://www.vapoursynth.com/doc/functions/video/planestats.html) with threshold.
 - [PlaneMinMax](PlaneMinMax): Vapoursynth [PlaneStats](https://www.vapoursynth.com/doc/functions/video/planestats.html) with threshold.
 - [RFS](RFS): Replace frames plugin.
