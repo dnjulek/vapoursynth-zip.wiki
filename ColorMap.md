@@ -14,10 +14,5 @@ vszip.ColorMap(vnode clip [, int color=20])
     Color map type, 22 types are available, can be found in the image below, or in OpenCV doc.
 
 
-
-<details>
-  <summary>ColormapTypes image</summary>
   
 ![ColormapTypes](https://i.imgur.com/rsJyjAt.png)
-  
-</details>
