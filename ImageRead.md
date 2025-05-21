@@ -9,5 +9,5 @@ vszip.ImageRead(string[] path)
 ### Parameters:
 
 - path\
-    Path to image file.\n
+    Path to image file.\
     It can be a list of images, which will be transformed into a clip.
