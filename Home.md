@@ -9,12 +9,13 @@ Welcome to the vapoursynth-zip wiki!
 - [ColorMap](ColorMap): A port of the [OpenCV ColorMap](https://docs.opencv.org/5.x/d3/d50/group__imgproc__colormap.html).
 - [CombMaskMT](CombMaskMT): Port of MTCombMask [from AviSynth](http://avisynth.nl/index.php/MTCombMask).
 - [ImageRead](ImageRead): Load image using [Zig Image library](https://github.com/zigimg/zigimg).
-- [Limiter](Limiter): A faster version of [core.std.Limiter](https://www.vapoursynth.com/doc/functions/video/limiter.html).
-- [Metrics](Metrics): Image metrics like [SSIMULACRA2](https://github.com/cloudinary/ssimulacra2) and [XPSNR](https://github.com/fraunhoferhhi/xpsnr).
+- [Limiter](Limiter): A faster version of [core.std.Limiter](https://www.vapoursynth.com/doc/functions/video/limiter.html).(https://github.com/fraunhoferhhi/xpsnr).
 - [PackRGB](PackRGB): Planar to interleaved RGB filter.
 - [PlaneAverage](PlaneAverage): Vapoursynth [PlaneStats](https://www.vapoursynth.com/doc/functions/video/planestats.html) with threshold.
 - [PlaneMinMax](PlaneMinMax): Vapoursynth [PlaneStats](https://www.vapoursynth.com/doc/functions/video/planestats.html) with threshold.
 - [RFS](RFS): Replace frames plugin.
+- [SSIMULACRA2](SSIMULACRA2): Image metric [SSIMULACRA2](https://github.com/cloudinary/ssimulacra2).
+- [XPSNR](XPSNR): Image metric [XPSNR](https://github.com/fraunhoferhhi/xpsnr).
 
 # BENCHMARK
 
