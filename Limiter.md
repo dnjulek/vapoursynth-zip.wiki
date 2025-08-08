@@ -2,7 +2,7 @@ A faster version of [core.std.Limiter](https://www.vapoursynth.com/doc/functions
 
 ## Usage
 ```python
-vszip.Limiter(vnode clip[, float[] min, float[] max, bool tv_range=False, int[] planes])
+vszip.Limiter(vnode clip[, float[] min, float[] max, bool tv_range=False, bool mask=False, int[] planes])
 ```
 ### Parameters:
 
@@ -14,6 +14,8 @@ vszip.Limiter(vnode clip[, float[] min, float[] max, bool tv_range=False, int[] 
     Upper bound. Defaults to the highest allowed value for the input. Can be specified for each plane individually.
 - tv_range: (Default: False)\
     Changes min/max defaults values to LIMITED.
+- mask: (Default: False)\
+    Float chroma range from -0.5/0.5 to 0.0/1.0
 - planes:
     Specifies which planes will be processed. Any unprocessed planes will be simply copied.
 
