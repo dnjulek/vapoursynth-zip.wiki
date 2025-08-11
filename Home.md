@@ -10,6 +10,7 @@ Welcome to the vapoursynth-zip wiki!
 - [CombMaskMT](CombMaskMT): Port of MTCombMask [from AviSynth](http://avisynth.nl/index.php/MTCombMask).
 - [ImageRead](ImageRead): Load image using [Zig Image library](https://github.com/zigimg/zigimg).
 - [Limiter](Limiter): A faster version of [core.std.Limiter](https://www.vapoursynth.com/doc/functions/video/limiter.html).(https://github.com/fraunhoferhhi/xpsnr).
+- [LimitFilter](LimitFilter): Performs a soft-limiting between two clips to limit the difference of filtering while avoiding artifacts.
 - [PackRGB](PackRGB): Planar to interleaved RGB filter.
 - [PlaneAverage](PlaneAverage): Vapoursynth [PlaneStats](https://www.vapoursynth.com/doc/functions/video/planestats.html) with threshold.
 - [PlaneMinMax](PlaneMinMax): Vapoursynth [PlaneStats](https://www.vapoursynth.com/doc/functions/video/planestats.html) with threshold.
