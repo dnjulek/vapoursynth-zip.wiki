@@ -7,7 +7,7 @@ vszip.LimitFilter(vnode flt, vnode src[, vnode ref, float[] dark_thr=1, float[] 
 ### Parameters:
 
 - flt\
-    Filtered clip.
+    Filtered clip (all [VSPresetVideoFormat](https://github.com/vapoursynth/vapoursynth/blob/9d916d58f0f78f4405fba8776fa2b35c94520c3f/include/VapourSynth4.h#L98-L156)).
 - src\
     Source clip.
 - ref\
