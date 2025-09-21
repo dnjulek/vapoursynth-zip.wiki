@@ -4,7 +4,7 @@ Ported from [AviSynth plugin](http://avisynth.nl/index.php/CombMask)
 
 ### Usage
 ```python
-vszip.CombMaskMT(vnode clip[, cthresh: int = 6, mthresh: int = 9, expand: bool = True, metric: int = 0])
+vszip.CombMask(vnode clip[, cthresh: int = 6, mthresh: int = 9, expand: bool = True, metric: int = 0])
 ```
 ### Parameters:
 
