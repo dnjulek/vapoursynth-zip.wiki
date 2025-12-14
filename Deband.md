@@ -27,7 +27,7 @@ vszip.Deband(
 
 - Supported formats: integer 8..16-bit and float 32-bit.
 - Integer clips below 16-bit are internally promoted to 16-bit, processed, then converted back to the original depth using error-diffusion dithering.
-- `thr`, `thr1`, `thr2`, and `grain` are specified in a 14-bit float scale [0..16383] (matching the original f3kdb-style parameter scale).
+- `thr`, `thr1`, `thr2`, and `grain` are specified in a 14-bit float scale [0..16383].
 - `thr` arrays can be given as 1, 2, or 3 values. Missing elements repeat the last provided value.
 - For `grain`, the second value is used for both chroma planes.
 - TODO: sample_mode 6 and 7
