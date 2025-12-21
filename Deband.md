@@ -30,7 +30,7 @@ vszip.Deband(
 - `thr` arrays can be given as 1, 2, or 3 values. Missing elements repeat the last provided value.
 - For `grain`, the second value is used for both chroma planes.
 
-### How to conver args from neo_f3kdb to vszip
+### How to convert args from neo_f3kdb to vszip
 ```python
 thr = 64
 grain = 10
