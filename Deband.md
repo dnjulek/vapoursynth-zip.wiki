@@ -40,7 +40,7 @@ peak16 = float((1 << 16) - 1)
 thr255 = thr * 255 / peak14 # use peak16 here if scale=True in neo_f3kdb
 grain255 = grain * 255 / peak14 # scale=True does not affect grain
 
-cpp = src.neo_f3kdb.Deband(y=thr, cb=thr, cr=thr, grainy=gr) 
+cpp = src.neo_f3kdb.Deband(y=thr, cb=thr, cr=thr, grainy=grain, grainc=grain) 
 zig = src.vszip.Deband(thr=thr255, grain=grain255)
 ```
 
