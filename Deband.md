@@ -44,6 +44,11 @@ cpp = src.neo_f3kdb.Deband(y=thr, cb=thr, cr=thr, grainy=grain, grainc=grain)
 zig = src.vszip.Deband(thr=thr255, grain=grain255)
 ```
 
+### Threshold Behavior
+Since sources are typically converted from 8-bit, `thr` takes effect in steps of roughly 0.25 for `sample_mode=2` or 0.50 for `sample_mode=1` or `3` (1.0 / sample_points).\
+This applies to limited range 16-bit. For float, the first change occurs around 0.30 for `sample_mode=2`.\
+Keep in mind that the same `thr` value may yield different results between integer and float formats.
+
 ### Parameters
 
 - clip:\
