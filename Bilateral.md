@@ -24,7 +24,7 @@ vszip.Bilateral(vnode clip[, vnode ref, float[] sigmaS=3.0, float[] sigmaR=0.02,
     Use an array to specify sigmaR for each plane, otherwise the same sigmaR is used for all the planes.
 
 - planes:\
-    An array to specify which planes to process.\
+    An array to specify which planes to process.
 
 - algorithm: (Default: 0)\
     0 = Automatically determine the algorithm according to sigmaS, sigmaR and PBFICnum.\
