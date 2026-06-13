@@ -25,7 +25,6 @@ vszip.Bilateral(vnode clip[, vnode ref, float[] sigmaS=3.0, float[] sigmaR=0.02,
 
 - planes:\
     An array to specify which planes to process.\
-    By default, chroma planes are not processed.
 
 - algorithm: (Default: 0)\
     0 = Automatically determine the algorithm according to sigmaS, sigmaR and PBFICnum.\
