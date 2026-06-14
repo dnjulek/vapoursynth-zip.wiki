@@ -29,6 +29,7 @@ vszip.Deband(
 - `thr`, `thr1`, `thr2`, and `grain` are specified in a 8-bit float scale [0..255].
 - `thr` arrays can be given as 1, 2, or 3 values. Missing elements repeat the last provided value.
 - For `grain`, the second value is used for both chroma planes.
+- Float output is always clamped to full range (luma/RGB `[0.0, 1.0]`, chroma `[-0.5, 0.5]`).
 
 ### How to convert args from neo_f3kdb to vszip
 ```python
