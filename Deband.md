@@ -87,7 +87,8 @@ Keep in mind that the same `thr` value may yield different results between integ
     If enabled and grain is non-zero, uses a different grain offset for each frame.
 
 - keep_tv_range (bool, default: False):\
-    If enabled, clamps processed values to TV range.
+    Integer formats only. If enabled, clamps processed YUV values to TV range.\
+    Has **no effect on float formats** (which are always full-range) and no effect on RGB.
 
 - random_algo_ref (int, default: 1):\
     Random number algorithm for picking reference offsets.
