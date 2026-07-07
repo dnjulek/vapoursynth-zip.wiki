@@ -18,7 +18,7 @@ Both functions take the same arguments. For `EEDI3` the interpolated axis is the
 ### Parameters
 
 - clip:\
-    **32-bit float only.** Any planar/gray color family (Gray, YUV, RGB) is supported.
+    **8-16 bit integer or 32-bit float.** Any planar/gray color family (Gray, YUV, RGB) is supported. Half precision float (`GRAYH`) and 17+ bit integer are rejected. Integer output keeps the input format; cubic overshoot is clamped to `[0, peak]` on store.
 - field: Mode of operation and which field is kept.
   - `0` = same rate, keep bottom field
   - `1` = same rate, keep top field
@@ -42,7 +42,6 @@ Both functions take the same arguments. For `EEDI3` the interpolated axis is the
 - mclip: (Default: None)\
     Optional **Gray** mask: only nonzero pixels get the full edge-directed search; zero pixels get plain cubic interpolation (mainly a speed knob). Must match the clip's width/height/length. A non-8-bit gray mask is converted internally (full-range).
 
-`TODO:` int formats.
 
 ## Examples
 ```python
@@ -70,7 +69,6 @@ So the results agree everywhere except a `mdis`-wide strip at the relevant borde
 
 ### Other differences
 
-- **Float only.** Input must be 32-bit float (`GRAYS`, `YUV*PS`, `RGBS`). eedi3m also accepts 8–16 bit integer.
 - **`EEDI3H` is new.** eedi3m has no horizontal variant; you would transpose around `EEDI3`.
 - **`hp` works.** eedi3m documents `hp` as having no effect; here it performs real half-pel search.
 - **`mclip` must be Gray** and the single mask is applied to every processed plane. eedi3m requires a same-format mask and uses it per-plane. (With subsampled chroma the gray mask is at luma resolution; use it with gray/4:4:4 clips or luma-only processing.)
@@ -80,4 +78,4 @@ So the results agree everywhere except a `mdis`-wide strip at the relevant borde
   - `cost3` — always uses the 3-neighbourhood cost (i.e. `cost3=True`).
   - `opt` — CPU dispatch is automatic (portable Zig SIMD); there is no manual override.
 
-`TODO:` improve mclip and add int formats.
+`TODO:` improve mclip.

@@ -2,6 +2,7 @@ Welcome to the vapoursynth-zip wiki!
 
 # FILTERS
 - [AdaptiveBinarize](AdaptiveBinarize): based on [OpenCV's Adaptive Thresholding](https://docs.opencv.org/5.x/d7/d4d/tutorial_py_thresholding.html).
+- [AdaptiveGrainMask](AdaptiveGrainMask): Luma-adaptive grain mask, port of kageru's [adaptivegrain](https://github.com/Irrational-Encoding-Wizardry/adaptivegrain).
 - [Bilateral](Bilateral): A faster version of [VapourSynth-Bilateral](https://github.com/HomeOfVapourSynthEvolution/VapourSynth-Bilateral).
 - [BilateralDither](BilateralDither): Port of `Dither_bilateral16` from [AviSynth's Dither tools](http://avisynth.nl/index.php/Dither_tools#Dither_bilateral16).
 - [BoxBlur](BoxBlur): A faster version of [std.BoxBlur](https://www.vapoursynth.com/doc/functions/video/boxblur.html).
@@ -10,6 +11,7 @@ Welcome to the vapoursynth-zip wiki!
 - [ColorMap](ColorMap): A port of the [OpenCV ColorMap](https://docs.opencv.org/5.x/d3/d50/group__imgproc__colormap.html).
 - [CombMaskMT](CombMaskMT): Port of MTCombMask [from AviSynth](http://avisynth.nl/index.php/MTCombMask).
 - [Compress](Compress): Adds MPEG-2 / JPEG compression artifacts (8x8 DCT quantization round-trip) ported bit-faithfully from [FFmpeg](https://ffmpeg.org/).
+- [Dither](Dither): Bit-depth conversion with dithering, port of [fmtconv](https://gitlab.com/EleonoreMizo/fmtconv/)'s `bitdepth` plus [zimg](https://github.com/sekrit-twc/zimg) modes.
 - [EEDI3](EEDI3): Edge-directed interpolation, more than twice as fast as [eedi3m](https://github.com/HomeOfAviSynthPlusEvolution/EEDI3).
 - [ImageRead](ImageRead): Load image using [Zig Image library](https://github.com/zigimg/zigimg).
 - [Limiter](Limiter): A faster version of [core.std.Limiter](https://www.vapoursynth.com/doc/functions/video/limiter.html).(https://github.com/fraunhoferhhi/xpsnr).
