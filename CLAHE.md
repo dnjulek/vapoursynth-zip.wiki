@@ -14,3 +14,5 @@ vszip.CLAHE(vnode clip[, int limit=7, int[] tiles=3])
 - tiles\
     Tile size for histogram equalization.\
     Can be an `int` or an `int array` specifying the size of both sides.
+
+Example: [clahe_edgemask](https://github.com/dnjulek/jvsfunc/blob/0200b4fe464557fb62ea1abdc04e6851b683bf2e/jvsfunc/mask.py#L16-L40)
