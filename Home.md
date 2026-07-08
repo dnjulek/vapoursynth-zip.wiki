@@ -10,7 +10,7 @@ Welcome to the vapoursynth-zip wiki!
 - [CLAHE](CLAHE): Contrast Limited Adaptive Histogram Equalization [from OpenCV](https://docs.opencv.org/5.x/d5/daf/tutorial_py_histogram_equalization.html).
 - [ColorMap](ColorMap): A port of the [OpenCV ColorMap](https://docs.opencv.org/5.x/d3/d50/group__imgproc__colormap.html).
 - [CombMaskMT](CombMaskMT): Port of MTCombMask [from AviSynth](http://avisynth.nl/index.php/MTCombMask).
-- [Compress](Compress): Adds MPEG-2 / JPEG compression artifacts (8x8 DCT quantization round-trip) ported bit-faithfully from [FFmpeg](https://ffmpeg.org/).
+- [Compress](Compress): Adds MPEG-2 / JPEG compression artifacts (8x8 DCT quantization round-trip).
 - [Dither](Dither): Bit-depth conversion with dithering, port of [fmtconv](https://gitlab.com/EleonoreMizo/fmtconv/)'s `bitdepth` plus [zimg](https://github.com/sekrit-twc/zimg) modes.
 - [EEDI3](EEDI3): Edge-directed interpolation, more than twice as fast as [eedi3m](https://github.com/HomeOfAviSynthPlusEvolution/EEDI3).
 - [ImageRead](ImageRead): Load image using [Zig Image library](https://github.com/zigimg/zigimg).
