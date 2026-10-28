@@ -22,5 +22,6 @@ Welcome to the vapoursynth-zip wiki!
 - [PlaneMinMax](PlaneMinMax): Vapoursynth [PlaneStats](https://www.vapoursynth.com/doc/functions/video/planestats.html) with threshold.
 - [RFS](RFS): Replace frames plugin.
 - [SSIMULACRA2](SSIMULACRA2): Image metric [SSIMULACRA2](https://github.com/cloudinary/ssimulacra2).
+- [Tonemap](Tonemap): HDR (HDR10, HLG, Dolby Vision with FEL) tone and gamut mapping on the CPU, port of [vs-placebo](https://github.com/Lypheo/vs-placebo)'s Tonemap.
 - [WNNM](WNNM): Weighted Nuclear Norm Minimization denoiser, a dependency-free port of [VapourSynth-WNNM](https://github.com/WolframRhodium/VapourSynth-WNNM).
 - [XPSNR](XPSNR): Image metric [XPSNR](https://github.com/fraunhoferhhi/xpsnr).
