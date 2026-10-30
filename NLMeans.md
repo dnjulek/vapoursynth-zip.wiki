@@ -62,3 +62,48 @@ den = clip.vszip.NLMeans(h=1.0, channels="UV").vszip.NLMeans(h=1.2, channels="Y"
 - Negative RGB distances (samples outside [0, 1]) are clamped to zero, avoiding an overflow the GPU versions can hit.
 - If the total weight is zero, the source pixel is kept instead of NaN.
 - With `wmode=0` and `wref=0`, extremely small weights (below ~1e-38) are dropped, so a few pixels may keep the source value where the GPU averages.
+
+## Differences from nlm_ispc
+
+[nlm_ispc](https://github.com/Ichunjo/vapoursynth-nlm-ispc) (`pip install vapoursynth-nlm-ispc`) is another CPU port of KNLMeansCL, with the same arguments.
+
+- **Output:** vszip matches KNLMeansCL; nlm_ispc doesn't (see the results and bugs below).
+- **First frames:** with `d > 0`, nlm_ispc doesn't filter frame 0 spatially only; it uses frame 0 again in place of the missing earlier frames. vszip and KNLMeansCL use radius `min(d, n)`.
+- **Frame borders:** nlm_ispc repeats the edge pixels; vszip and KNLMeansCL count pixels outside the frame as zero. Pixels within `a + s` of an edge differ.
+- **Arguments:** nlm_ispc only accepts upper-case `channels` (`"auto"`, KNLMeansCL's default spelling, is an error), and doesn't check that the search window fits the clip. vszip also accepts 16-bit float.
+
+### Results
+
+Difference from KNLMeansCL 1.3 (GPU), in [0, 1] units, on 6 frames of a 400x224 crop of a real 1080p video. nlm_ispc 4.0 and 4.1 give identical output.
+
+| Clip, settings | vszip mean | vszip max | nlm_ispc mean | nlm_ispc max |
+|---|---|---|---|---|
+| Gray 8-bit | 3.0e-5 | 0.0039 (1 code) | 3.9e-5 | 0.0196 (5 codes) |
+| YUV 4:2:0 16-bit | 1.3e-7 | 1.5e-5 (1 code) | 1.0e-5 | 0.0182 |
+| Gray float | 4e-8 | < 1e-6 | 1.9e-5 | 0.0235 |
+| RGB float | 3e-8 | < 1e-6 | 2.1e-5 | 0.0275 |
+| Gray float, `wmode=1` | 2e-8 | < 1e-6 | 1.2e-5 | 0.0073 |
+| Gray float, `s=0` | 7e-8 | < 1e-6 | 2.7e-4 | 2.69 |
+
+nlm_ispc's errors are concentrated near the frame borders (3 to 70 times the interior, depending on the case), and frame 0 is about 6 times worse than the others (see above).
+
+A synthetic image (gradient, flat shapes, noise 0.04) at `h=0.6`. Red: NaN, magenta: outside the input range.
+
+![h=0.6](images/nlm-h06.png)
+
+The same image at the default settings: the difference from KNLMeansCL, times 50 (red: NaN).
+
+![defaults](images/nlm-diff.png)
+
+### nlm_ispc bugs
+
+Found in version 4.1 (identical to 4.0):
+
+- **Broken weights with `wmode=0` (the default).** Where patches differ strongly (edges, smaller `h`, smaller `s`), the Welsch weight comes out invalid, likely from the fast-math `exp` it is built with.
+  - Float clips get NaN pixels and values far outside the input: 1.9% NaN on the synthetic image at the default settings, 4.6% at `h=0.6`; on real video already below `h=1.0`, or with `s` 0 or 1.
+  - Integer clips get wrong pixels instead: about 8% off by more than 1% of the range, up to 92%.
+  - `wmode` 1 to 3 are not affected.
+- **`channels` is case-sensitive:** `"auto"`, `"y"` and so on are errors.
+- **No search-window check:** a window larger than the clip (`a=40` on 64x64) is accepted and returns an almost flat frame.
+- **Small clips:** a 16x16 clip at the default settings comes out as one constant value.
+- **`h=inf` is accepted.**
