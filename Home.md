@@ -7,6 +7,7 @@ Welcome to the vapoursynth-zip wiki!
 - [BilateralDither](BilateralDither): Port of `Dither_bilateral16` from [AviSynth's Dither tools](http://avisynth.nl/index.php/Dither_tools#Dither_bilateral16).
 - [BM3D](BM3D): Block-matching 3D denoiser on the CPU, port of [BM3DCUDA](https://github.com/WolframRhodium/VapourSynth-BM3DCUDA).
 - [BoxBlur](BoxBlur): A faster version of [std.BoxBlur](https://www.vapoursynth.com/doc/functions/video/boxblur.html).
+- [Butteraugli](Butteraugli): Image metric [Butteraugli](https://github.com/libjxl/libjxl/tree/main/lib/jxl/butteraugli), port of libjxl's.
 - [Checkmate](Checkmate): Spatial and temporal dot crawl reducer [from AviSynth](https://github.com/tp7/checkmate).
 - [CLAHE](CLAHE): Contrast Limited Adaptive Histogram Equalization [from OpenCV](https://docs.opencv.org/5.x/d5/daf/tutorial_py_histogram_equalization.html).
 - [ColorMap](ColorMap): A port of the [OpenCV ColorMap](https://docs.opencv.org/5.x/d3/d50/group__imgproc__colormap.html).

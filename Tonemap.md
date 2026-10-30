@@ -89,7 +89,7 @@ sdr = clip.vszip.Tonemap(tone_mapping_function_s="bt2390", gamut_mapping=0)
 
 ### Notes
 
-- **Formats.** Input is RGB or YUV (4:4:4, 4:2:2, 4:2:0, 4:4:0), at least 64x64:
+- **Formats.** Input is RGB or YUV (4:4:4, 4:2:2, 4:2:0, 4:4:0):
   - HDR10/HLG: 9..16-bit integer or 32-bit float;
   - Dolby Vision (`src_csp=3`) and its EL: 9..16-bit integer YUV only.
 

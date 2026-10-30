@@ -15,7 +15,7 @@ final = src.vszip.BM3D(ref=basic, sigma=3.0, radius=1)
 ### Parameters
 
 - clip:\
-    Input clip: constant-format Gray, YUV or RGB, 32-bit float, at least 64x64. Each processed plane must be at least 8x8.
+    Input clip: constant-format Gray, YUV or RGB, 32-bit float. Each processed plane must be at least 8x8.
 
 - ref (clip):\
     Basic estimate for the final (Wiener) step, usually the output of a first `BM3D` call. Matching runs on it. Must match `clip`'s format, size and length.
