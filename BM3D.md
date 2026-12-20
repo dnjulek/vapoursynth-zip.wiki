@@ -1,15 +1,20 @@
-Block-matching and 3D filtering (BM3D) denoiser on the CPU, ported from the CUDA BM3D in [vszipcu](https://github.com/dnjulek/vapoursynth-zipcu) (itself a port of [BM3DCUDA](https://github.com/WolframRhodium/VapourSynth-BM3DCUDA)). It takes the same arguments as their `BM3D`, minus the GPU ones. The output is close to the GPU's but isn't guaranteed bit-identical (see [Differences](#differences-from-vszipcu--bm3dcuda)).
+Block-matching and 3D filtering (BM3D) denoiser supporting both **CPU** and **Vulkan GPU**, ported from the CUDA BM3D in [vszipcu](https://github.com/dnjulek/vapoursynth-zipcu) (itself a port of [BM3DCUDA](https://github.com/WolframRhodium/VapourSynth-BM3DCUDA)). Pass a CPU clip to run on the CPU or a GPU clip (`std.GPUUpload()`) to run on Vulkan; mixing CPU and GPU `clip`/`ref` is rejected. It takes the same arguments as their `BM3D`, minus the GPU device ones. The CPU output is close to the GPU's but isn't guaranteed bit-identical (see [Differences](#differences-from-vszipcu--bm3dcuda)).
 
 ## Usage
 Signature (argument order and defaults):
 ```
-vszip.BM3D(vnode clip[, vnode ref=None, float[] sigma=3.0, int[] block_step=8, int[] bm_range=9, int radius=0, int[] ps_num=2, int[] ps_range=4, int chroma=0, string[] bm_error_s="ssd", string[] transform_2d_s="dct", string[] transform_1d_s="dct"])
+vszip.BM3D(vnode:all clip[, vnode:all ref=None, float[] sigma=3.0, int[] block_step=8, int[] bm_range=9, int radius=0, int[] ps_num=2, int[] ps_range=4, int chroma=0, string[] bm_error_s="ssd", string[] transform_2d_s="dct", string[] transform_1d_s="dct"])
 ```
 
 ```python
 src = clip.resize.Bicubic(format=vs.YUV444PS)
 basic = src.vszip.BM3D(sigma=3.0, radius=1)
 final = src.vszip.BM3D(ref=basic, sigma=3.0, radius=1)
+
+# Vulkan GPU
+src_gpu = src.std.GPUUpload()
+basic_gpu = src_gpu.vszip.BM3D(sigma=3.0, radius=1)
+final_gpu = src_gpu.vszip.BM3D(ref=basic_gpu, sigma=3.0, radius=1).std.GPUDownload()
 ```
 
 ### Parameters

@@ -1,8 +1,8 @@
-A faster version of [neo_f3kdb](https://github.com/HomeOfAviSynthPlusEvolution/neo_f3kdb) with float support.
+A faster version of [neo_f3kdb](https://github.com/HomeOfAviSynthPlusEvolution/neo_f3kdb) with float support (formerly `vszip.Deband`). For libplacebo radial debanding with both CPU and Vulkan GPU backends, see [DebandPlacebo](DebandPlacebo).
 
 ## Usage
 ```python
-vszip.Deband(
+vszip.DebandF3K(
     clip: vs.VideoNode,
     range: int = 15,
     thr: Sequence[float] = (0.99, 0.99, 0.99),
@@ -42,7 +42,7 @@ thr255 = thr * 255 / peak14 # use peak16 here if scale=True in neo_f3kdb
 grain255 = grain * 255 / peak14 # scale=True does not affect grain
 
 cpp = src.neo_f3kdb.Deband(y=thr, cb=thr, cr=thr, grainy=grain, grainc=grain) 
-zig = src.vszip.Deband(thr=thr255, grain=grain255)
+zig = src.vszip.DebandF3K(thr=thr255, grain=grain255)
 ```
 
 ### Threshold Behavior

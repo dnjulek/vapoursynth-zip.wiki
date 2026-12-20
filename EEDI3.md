@@ -1,4 +1,4 @@
-Edge-directed interpolation, more than twice as fast as [eedi3m](https://github.com/HomeOfAviSynthPlusEvolution/EEDI3).
+Edge-directed interpolation supporting both **CPU** and **Vulkan GPU** (CPU is more than twice as fast as [eedi3m](https://github.com/HomeOfAviSynthPlusEvolution/EEDI3)). Pass a CPU clip to run on the CPU or a GPU clip (`std.GPUUpload()`) to run on Vulkan; mixing CPU and GPU `clip`/`sclip`/`mclip` is rejected.
 
 EEDI3 reconstructs a missing field by finding, for each interpolated pixel, the best non-crossing warping between the neighbouring lines: a dynamic program minimises a cost built from neighbourhood similarity (`alpha`), the vertical difference the interpolation creates (`beta`), the interpolation direction's length (the remaining `1-alpha-beta`), and the change in direction from pixel to pixel (`gamma`).
 
@@ -9,8 +9,8 @@ This plugin exposes two functions sharing one numeric core:
 
 ## Usage
 ```python
-vszip.EEDI3(vnode clip, int field[, bint dh=False, float alpha=0.2, float beta=0.25, float gamma=20.0, int nrad=2, int mdis=20, bint hp=False, int vcheck=2, float vthresh0=32.0, float vthresh1=64.0, float vthresh2=4.0, vnode sclip=None, vnode mclip=None])
-vszip.EEDI3H(vnode clip, int field[, ... same arguments ...])
+vszip.EEDI3(vnode:all clip, int field[, bint dh=False, float alpha=0.2, float beta=0.25, float gamma=20.0, int nrad=2, int mdis=20, bint hp=False, int vcheck=2, float vthresh0=32.0, float vthresh1=64.0, float vthresh2=4.0, vnode:all sclip=None, vnode:all mclip=None])
+vszip.EEDI3H(vnode:all clip, int field[, ... same arguments ...])
 ```
 
 Both functions take the same arguments. For `EEDI3` the interpolated axis is the **height**; for `EEDI3H` it is the **width** (so the mod-2 / `dh`-doubling rules below apply to width instead of height).
@@ -18,7 +18,7 @@ Both functions take the same arguments. For `EEDI3` the interpolated axis is the
 ### Parameters
 
 - clip:\
-    **8-16 bit integer or 32-bit float.** Any planar/gray color family (Gray, YUV, RGB) is supported. Half precision float (`GRAYH`) and 17+ bit integer are rejected. Integer output keeps the input format; cubic overshoot is clamped to `[0, peak]` on store.
+    Any constant-format planar/gray color family (Gray, YUV, RGB). CPU supports **8–16-bit integer or 32-bit float**; the Vulkan GPU backend supports **8/16-bit integer, 16-bit half float, or 32-bit float**. Integer output keeps the input format; cubic overshoot is clamped to `[0, peak]` on store.
 - field: Mode of operation and which field is kept.
   - `0` = same rate, keep bottom field
   - `1` = same rate, keep top field
@@ -71,7 +71,7 @@ So the results agree everywhere except a `mdis`-wide strip at the relevant borde
 
 - **`EEDI3H` is new.** eedi3m has no horizontal variant; you would transpose around `EEDI3`.
 - **`hp` works.** eedi3m documents `hp` as having no effect; here it performs real half-pel search.
-- **`mclip` must be Gray** and the single mask is applied to every processed plane. eedi3m requires a same-format mask and uses it per-plane. (With subsampled chroma the gray mask is at luma resolution; use it with gray/4:4:4 clips or luma-only processing.)
+- **`mclip` must be Gray** and the single luma-resolution mask is mapped across every processed plane (including subsampled chroma). eedi3m requires a same-format mask and uses it per-plane.
 - **All planes are always processed.** There is no `planes` argument; eedi3m's `planes` (which leaves unselected planes uninitialized) is dropped.
 - **Removed arguments** (vs eedi3m):
   - `ucubic` — always uses cubic 4-point interpolation (i.e. `ucubic=True`).

@@ -1,8 +1,8 @@
-A faster version of [VapourSynth-Bilateral](https://github.com/HomeOfVapourSynthEvolution/VapourSynth-Bilateral).
+A faster version of [VapourSynth-Bilateral](https://github.com/HomeOfVapourSynthEvolution/VapourSynth-Bilateral) (formerly `vszip.Bilateral`). For a direct 2D spatial-range bilateral filter with both CPU and Vulkan GPU backends, see [BilateralDirect](BilateralDirect).
 
 ## Usage
 ```python
-vszip.Bilateral(vnode clip[, vnode ref, float[] sigmaS=3.0, float[] sigmaR=0.02, int[] planes=[], int[] algorithm=0, int[] PBFICnum=[]])
+vszip.BilateralRecursive(vnode clip[, vnode ref, float[] sigmaS=3.0, float[] sigmaR=0.02, int[] planes=[], int[] algorithm=0, int[] PBFICnum=[]])
 ```
 ### Parameters:
 

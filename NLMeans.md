@@ -1,9 +1,9 @@
-Spatio-temporal non-local means denoiser on the CPU, ported from the CUDA NLMeans in [vszipcu](https://github.com/dnjulek/vapoursynth-zipcu). Its interface, defaults and algorithm are those of [KNLMeansCL](https://github.com/Khanattila/KNLMeansCL). The output agrees closely with the GPU versions but isn't guaranteed bit-identical (see [Differences](#differences-from-knlmeanscl--vszipcu)).
+Spatio-temporal non-local means denoiser supporting both **CPU** and **Vulkan GPU**, ported from the CUDA NLMeans in [vszipcu](https://github.com/dnjulek/vapoursynth-zipcu). Pass a CPU clip to run on the CPU or a GPU clip (`std.GPUUpload()`) to run on Vulkan; mixing CPU and GPU `clip`/`rclip` is rejected. Its interface, defaults and algorithm are those of [KNLMeansCL](https://github.com/Khanattila/KNLMeansCL). The output agrees closely across CPU and GPU versions but isn't guaranteed bit-identical (see [Differences](#differences-from-knlmeanscl--vszipcu)).
 
 ## Usage
 Signature (argument order and defaults):
 ```
-vszip.NLMeans(vnode clip[, int d=1, int a=2, int s=4, float h=1.2, string channels="auto", int wmode=0, float wref=1.0, vnode rclip=None])
+vszip.NLMeans(vnode:all clip[, int d=1, int a=2, int s=4, float h=1.2, string channels="auto", int wmode=0, float wref=1.0, vnode:all rclip=None])
 ```
 
 It can replace `core.knlm.KNLMeansCL` with the same keyword arguments, minus the OpenCL device ones (`device_type`, `device_id`, `ocl_x`, `ocl_y`, `ocl_r`, `info`):
@@ -21,7 +21,7 @@ den = clip.vszip.NLMeans(h=1.0, channels="UV").vszip.NLMeans(h=1.2, channels="Y"
 ### Parameters
 
 - clip:\
-    Input clip: constant-format Gray, YUV or RGB, in 8–16-bit integer, 16-bit float or 32-bit float.
+    Input clip: constant-format Gray, YUV or RGB. CPU accepts 8–16-bit integer, 16-bit float or 32-bit float; the Vulkan GPU backend accepts 8/16-bit integer, 16-bit float or 32-bit float.
 
 - d (int, default: 1, range: 0..16):\
     Temporal radius. Frame `n` uses radius `min(d, n)`, so frame 0 is spatial-only; past the end of the clip the last frame is repeated. `0` disables temporal filtering.
